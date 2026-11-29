@@ -40,14 +40,39 @@
       justify-content: space-between;
       gap: 24px;
     }
-    .logo {
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      padding: 3px;
+      border: 1px solid rgba(201,162,39,.75);
+      border-radius: 9px 9px 3px 9px;
+    }
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .brand-wordmark strong {
       color: var(--white);
       font-size: 1.45rem;
       font-weight: 800;
-      letter-spacing: 1px;
-      white-space: nowrap;
+      letter-spacing: 2px;
     }
-    .logo span { color: var(--gold); }
+    .brand-wordmark span {
+      color: var(--gold);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: 2.1px;
+      margin-top: 5px;
+    }
     .nav-links {
       display: flex;
       align-items: center;
@@ -205,6 +230,126 @@
     .social-links a:hover { background: var(--gold); color: var(--navy); }
     .copyright { font-size: .9rem; color: #e5eaf0; }
 
+
+    /* Meet the team */
+    .team-section { background: var(--light); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .team-card {
+      padding: 28px 22px;
+      background: var(--white);
+      border: 1px solid #e7ebef;
+      border-radius: 9px;
+      text-align: center;
+      box-shadow: 0 5px 18px rgba(10,37,64,.06);
+    }
+    .team-avatar {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+    .team-card h3 { color: var(--navy); margin-bottom: 5px; }
+    .team-card p { color: #647078; font-size: .94rem; }
+    .team-note { margin-top: 20px; text-align: center; color: #75818a; font-size: .8rem; }
+
+    /* Footer newsletter and legal links */
+    .newsletter {
+      width: 100%;
+      padding: 26px;
+      margin-bottom: 22px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 9px;
+      text-align: center;
+    }
+    .newsletter h2 { color: var(--white); font-size: 1.3rem; margin-bottom: 6px; }
+    .newsletter > p { color: #d8e0e8; margin-bottom: 15px; font-size: .94rem; }
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid #d7dee6;
+      border-radius: 5px;
+      font: inherit;
+    }
+    .newsletter-form button {
+      border: 0;
+      border-radius: 5px;
+      padding: 12px 20px;
+      background: var(--gold);
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .newsletter-form button:hover { background: #ddb638; }
+    .newsletter-status { min-height: 1.4em; margin-top: 8px; color: #fff; font-size: .88rem; }
+    .newsletter-note { display: block; margin-top: 8px; color: #cbd5df; font-size: .76rem; }
+    .footer-legal {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 4px;
+      color: #cbd5df;
+      font-size: .82rem;
+    }
+    .footer-legal a { color: #cbd5df; }
+    .footer-legal a:hover { color: var(--gold); text-decoration: underline; }
+    .footer-bottom-note {
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,.16);
+      color: #aebdca;
+      text-align: center;
+      font-size: .72rem;
+    }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Floating WhatsApp button */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1200;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0,0,0,.25);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 7px 18px rgba(0,0,0,.3); }
+    .whatsapp-float svg { width: 31px; height: 31px; fill: currentColor; }
+    .newsletter-form input:focus-visible, .newsletter-form button:focus-visible,
+    .whatsapp-float:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
     @media (max-width: 900px) {
       .nav-links { gap: 15px; }
       .founder-grid { gap: 35px; }
@@ -229,6 +374,9 @@
       .purpose-grid { grid-template-columns: 1fr; }
       .founder-card { padding: 28px; flex-direction: column; align-items: flex-start; }
       .footer-content { flex-direction: column; text-align: center; }
+      .team-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form button { width: 100%; }
       section { padding: 60px 0; }
     }
   </style>
@@ -236,7 +384,18 @@
 <body>
   <header>
     <div class="container navbar">
-      <a class="logo" href="index.html" aria-label="AFS Flex Spaces home">AFS <span>FLEX SPACES</span></a>
+      <a class="brand-logo" href="index.html" aria-label="AFS Flex Spaces home">
+        <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="AFS monogram">
+          <path d="M7 40V19L24 7L41 19V40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 40V25H33V40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M19 32H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="24" cy="18" r="2.2" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark">
+          <strong>AFS</strong>
+          <span>FLEX SPACES</span>
+        </span>
+      </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
               aria-expanded="false" aria-controls="primaryNav">☰</button>
       <nav aria-label="Main navigation">
@@ -305,6 +464,33 @@
         </div>
       </div>
     </section>
+
+    <section class="team-section" aria-labelledby="teamTitle">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="teamTitle">Meet the Team</h2>
+          <p>People and services that help make the AFS Flex Spaces experience welcoming and productive.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-avatar" aria-hidden="true">WS</div>
+            <h3>Workspace Support</h3>
+            <p>Helping members with workspace access, day-to-day questions and a smooth working environment.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-avatar" aria-hidden="true">MC</div>
+            <h3>Member Connections</h3>
+            <p>Supporting a friendly community where freelancers, startups and professionals can connect.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-avatar" aria-hidden="true">FS</div>
+            <h3>Facility Services</h3>
+            <p>Helping maintain comfortable, organised spaces and essential workplace facilities.</p>
+          </article>
+        </div>
+        <p class="team-note">Team roles are presented for this website project; add actual team member names and photos when available.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -314,13 +500,52 @@
         <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener">ig</a>
         <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
       </div>
+
+      <section class="newsletter" aria-labelledby="newsletterTitle">
+        <h2 id="newsletterTitle">Stay Connected with AFS Flex Spaces</h2>
+        <p>Sign up for workspace updates, news and special offers.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <label class="visually-hidden" for="newsletterEmail">Email address</label>
+          <input type="email" id="newsletterEmail" name="email" placeholder="Enter your email address" autocomplete="email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+        <small class="newsletter-note">Newsletter preview: connect an email marketing service to collect subscriptions.</small>
+      </section>
       <p class="copyright">© 2026 AFS Flex Spaces. Est. 2022.</p>
+      <nav class="footer-legal" aria-label="Legal information">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <span aria-hidden="true">|</span>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-bottom-note">AFS Flex Spaces · Your Goals. Our Space.</p>
     </div>
   </footer>
+
+
+  <a class="whatsapp-float"
+     href="https://wa.me/?text=Hello%20AFS%20Flex%20Spaces%2C%20I%27d%20like%20to%20know%20more."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Chat with AFS Flex Spaces on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16.04 3C8.9 3 3.1 8.78 3.1 15.9c0 2.28.6 4.5 1.75 6.47L3 29l6.82-1.79a12.9 12.9 0 0 0 6.2 1.58h.01c7.13 0 12.94-5.79 12.94-12.9A12.84 12.84 0 0 0 16.04 3Zm0 23.6h-.01a10.7 10.7 0 0 1-5.45-1.49l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.65 10.65 0 0 1-1.64-5.7c0-5.9 4.8-10.7 10.72-10.7a10.64 10.64 0 0 1 7.58 3.14 10.6 10.6 0 0 1 3.14 7.56c0 5.9-4.81 10.7-10.73 10.7Zm5.88-8.02c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.59-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68s1.17 3.11 1.33 3.33c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.55 1.86.7.78.25 1.49.22 2.05.13.63-.09 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.13-.29-.21-.62-.37Z"/>
+    </svg>
+  </a>
 
   <script>
     const menuToggle = document.getElementById("menuToggle");
     const primaryNav = document.getElementById("primaryNav");
+
+    const newsletterForm = document.getElementById("newsletterForm");
+    const newsletterStatus = document.getElementById("newsletterStatus");
+    newsletterForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!newsletterForm.reportValidity()) return;
+      newsletterStatus.textContent = "Thank you for your interest! Connect this form to a newsletter service to receive subscriptions.";
+      newsletterForm.reset();
+    });
+
+
 
     menuToggle.addEventListener("click", function () {
       const isOpen = primaryNav.classList.toggle("open");
